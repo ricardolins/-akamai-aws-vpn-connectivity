@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars and fill in, or export as TF_VAR_* env vars.
+# Do NOT commit terraform.tfvars (it's gitignored).
+
+# linode_token = "..."          # better: export TF_VAR_linode_token
+
+region                 = "br-gru"
+cluster_label          = "vpn-test"
+enterprise_k8s_version = "v1.33.6+lke7"  # check: curl .../v4beta/lke/tiers/enterprise/versions
+node_type              = "g6-standard-2"
+node_count             = 2
+vpc_subnet_cidr        = "10.4.0.0/14"   # must be exactly /13 or /14, must not overlap aws_vpc_cidr
+aws_vpc_cidr           = "10.0.0.0/16"   # must match aws/terraform.tfvars vpc_cidr
+vpn_gateway_type       = "g6-standard-1"
+ssh_authorized_keys    = ["ssh-ed25519 AAAA... you@example.com"]
+admin_ssh_cidr         = "203.0.113.4/32"   # your IPv4
+admin_ssh_cidr_v6      = "2001:db8::1/128"  # your IPv6, if you have one
+# allowed_ipsec_cidrs is left unset (empty) until aws/ is applied - see network.tf

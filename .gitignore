@@ -1,0 +1,11 @@
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+tfplan
+terraform.tfvars
+*.auto.tfvars
+crash.log
+kubeconfig.yaml
+*.pem
+.DS_Store
